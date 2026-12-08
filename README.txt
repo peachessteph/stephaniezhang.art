@@ -1,46 +1,27 @@
-Stephanie Zhang studio site
-===========================
+stephaniezhang.art
+==================
 
-A static site: index.html, images/, video/, audio/, fonts/. No build step.
+Static site, no build step. Served by GitHub Pages from main.
 
-Publish
-  Drag this whole folder onto Netlify Drop (app.netlify.com/drop), or push it to
-  GitHub Pages, Vercel or Cloudflare Pages, and point your domain at it.
-  The largest file is video/bv-gameplay.mp4 (about 37 MB), within every host's limits.
+index.html        landing page
+art/index.html    art site: works, info, exhibitions, curatorial, research,
+                  notebook. Each page is a <section> or <article> whose id starts
+                  with "v-", opened by its hash (art/#research).
+portfolio/        single-page portfolio with its own media folder
+images/ video/ audio/ fonts/   shared by the landing page and the art site
 
-Pages
-  Every page is a <section>/<article> in index.html with an id starting "v-"
-  (v-home, v-emergent-vessels, v-synthetic-cesia, v-bestiary-of-vanishings,
-  v-info, v-exhibitions, v-curatorial, v-research, v-notebook).
+Old links like stephaniezhang.art/#research are forwarded to art/#research by
+the script in the head of index.html.
 
-The landing
-  One work at a time, crossfading every eight seconds; hovering a work in the
-  sidebar shows it. Each is a <figure class="slide"> in v-home. To change a slide,
-  swap its image and caption.
+Videos are MP4 (H.264) with a WebM fallback and a -poster.jpg.
 
-Work pages
-  Each work page has a hero (<div class="hero">), the wall label and statement
-  (<div class="info">), then a gallery of rows (<div class="row">). Every item in a
-  row has style="--ar:W/H;--nw:Wpx": --ar is its aspect ratio, which makes all items
-  in a row share one height, and --nw is its native width, which it is never shown
-  beyond. When you add an image, set both from its pixel size.
+The landing page plays a photonic skin under the cleanroom microscope changing colour:
+video/sc-bloom-fwd.mp4 while the visitor breathes on it (pointer or finger) and
+video/sc-bloom-rev.mp4, the same frames reversed, as it dries. Both are 1920 x 1366
+re-encodes of an 11.16 cleanroom capture; the page switches between them at the
+mirrored frame, so they must stay the same length.
 
-Videos and sound
-  Videos are in video/ as MP4 (H.264, listed first) with a WebM fallback and a
-  -poster.jpg, at their native resolution. They play muted and looped while on
-  screen, pause when scrolled away or on changing page, and have a Pause/Play button;
-  they never autoplay for visitors who prefer reduced motion. To add one, copy any
-  <figure class="plate plate--video"> block and point it at your files.
+The art index and work pages open on footage (video/sc-micro-*, video/ev-bioprinter-loop,
+portfolio/media/*). Stills on the art pages drift slowly while on screen.
 
-  Four videos still come from Google Drive (data-drive="FILE_ID" on their <figure>):
-  "Play video" first tries Drive's direct file link, then falls back to Drive's
-  player. Those files must be shared as "Anyone with the link can view".
-
-  The kk.Shucko track is audio/foyer-kkshucko.mp3, on the Synthetic Cesia page.
-
-Curatorial
-  The curatorial page holds One Molecule Said Yes to Another (And Life Was Born);
-  its photographs are images/omsy-01.jpg to omsy-17.jpg.
-
-Previewing locally
-  Run "python3 -m http.server" inside this folder and open http://localhost:8000.
+Preview locally: python3 -m http.server, then open http://localhost:8000
