@@ -228,12 +228,6 @@ main{margin-left:var(--side);min-height:100vh}
 .plates--page{margin-top:3rem}
 .page h2+.row{margin-top:1rem}
 @media (max-width:640px){.row{--s:.55}.row.captioned{--s:1}}
-.viewer{position:relative;margin-top:1.75rem;height:min(80vh,44rem);min-height:22rem;overflow:hidden;background:#000}
-.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
-.viewer canvas:active{cursor:grabbing}
-.viewer .fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.9}
-.viewer.is-live .fallback{display:none}
-.viewer .status{position:absolute;left:0;bottom:0;margin:0;font-size:.9375rem;color:var(--quiet)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -556,15 +550,6 @@ main{margin-left:var(--side);min-height:100vh}
       <figure class="plate" style="--ar:1.5349"><button class="plate-open" type="button"><img src="../portfolio/media/bv-slime-skin.jpg" width="1406" height="916" loading="lazy" decoding="async" alt="A golden simulated slime mold network covering the Shen’s body."></button></figure>
       <figure class="plate" style="--ar:0.5358"><button class="plate-open" type="button"><img src="../portfolio/media/bv-shen-black.jpg" width="584" height="1090" loading="lazy" decoding="async" alt="A tall glossy black Shen, coiling forms crowning a cuttlefish body."></button></figure>
       <figure class="plate" style="--ar:0.46"><button class="plate-open" type="button"><img src="../portfolio/media/bv-shen-resin-wip.jpg" width="828" height="1800" loading="lazy" decoding="async" alt="A clear resin test print of the Shen, its print supports still attached."></button></figure>
-    </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-shen">
-    <h2 class="chapter-head" id="c-bv-shen">The Shen in 3D</h2>
-    <div class="chapter-text"><p>3D model of the Shen by Andrew Thomas Huang, developed in Fuser and refined in ZBrush (about 91,000 polygons), slowly turning in low light (drag to turn it).</p></div>
-    <div class="viewer" id="shen">
-      <img class="fallback" src="../portfolio/media/bv-zbrush-side.jpg" width="2271" height="989" loading="lazy" decoding="async" alt="The Shen, ZBrush model, side view.">
-      <canvas aria-label="3D model of the Shen, turning slowly in low light. Drag to turn it yourself."></canvas>
-      <p class="status" aria-live="polite"></p>
     </div>
   </section>
   </div>
@@ -1529,20 +1514,26 @@ addEventListener('hashchange', route);
 route();
 addEventListener('load', () => Sim.remap());
 
-/* ───────────── videos: play while on screen, never for reduced motion ───────────── */
+/* ───────────── videos: play while on screen; each can be paused ───────────── */
+const kicks = [];
 document.querySelectorAll('.plate--video').forEach(fig => {
   const v = fig.querySelector('video'), b = fig.querySelector('[data-video-toggle]');
   if (fig.dataset.small && matchMedia('(max-width: 899px)').matches) v.querySelector('source[type="video/mp4"]').src = fig.dataset.small;
-  let wanted = !reduceMotion;
+  let wanted = true, seen = false;
   const label = () => { if (b) b.textContent = wanted ? 'Pause' : 'Play'; };
   fig.playNow = () => { wanted = true; v.play().catch(() => {}); label(); };
   // plates in a set have no Pause button; the video itself toggles
   (b || v).addEventListener('click', () => { wanted = !wanted; wanted ? v.play().catch(() => {}) : v.pause(); label(); });
   new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting && wanted) v.play().catch(() => {}); else v.pause();
+    seen = e.isIntersecting;
+    if (seen && wanted) v.play().catch(() => {}); else v.pause();
   }), { threshold: 0.2 }).observe(v);
+  kicks.push(() => { if (seen && wanted && v.paused) v.play().catch(() => {}); });
   label();
 });
+// iOS in Low Power Mode refuses to start muted video on its own, but allows it from a touch,
+// so any touch on the page starts the videos on screen that should be playing
+['touchend', 'pointerdown'].forEach(n => addEventListener(n, () => kicks.forEach(k => k()), { passive: true }));
 
 document.querySelectorAll('[data-play-target]').forEach(b => b.addEventListener('click', () => {
   const fig = document.getElementById(b.dataset.playTarget);
@@ -1606,9 +1597,10 @@ lb.addEventListener('close', () => { lbImg.removeAttribute('src'); lbReturn && l
   var nodes = document.querySelectorAll('.node video');
   function sync() {
     var home = document.body.dataset.route === 'home';
-    nodes.forEach(function (v) { if (home && !reduce) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
+    nodes.forEach(function (v) { if (home) { if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } else v.pause(); });
   }
-  if (reduce) nodes.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  // a touch lets iOS in Low Power Mode start them
+  ['touchend', 'pointerdown'].forEach(function (n) { addEventListener(n, sync, { passive: true }); });
   addEventListener('hashchange', function () { setTimeout(sync, 0); });
   sync();
 })();
@@ -1665,123 +1657,5 @@ lb.addEventListener('close', () => { lbImg.removeAttribute('src'); lbReturn && l
 })();
 </script>
 
-<script>
-/* the Shen, in the browser: Andrew Thomas Huang's ZBrush model, packed as raw positions and indices,
-   shaded as nacre in a dim room, with highlights tinted by thin-film interference as it turns.
-   three.js and the model load only when the viewer comes near the screen. */
-(() => {
-  const wrap = document.getElementById('shen'); if (!wrap) return;
-  const canvas = wrap.querySelector('canvas'), status = wrap.querySelector('.status');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const say = t => { status.textContent = t; };
-  const still = 'The 3D model needs WebGL; a still is shown instead.';
-  let near = false, requested = false, start = () => {}, stop = () => {};
-  function three() {
-    return new Promise((ok, no) => {
-      if (window.THREE) return ok();
-      const s = document.createElement('script');
-      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-      s.onload = ok; s.onerror = no; document.head.appendChild(s);
-    });
-  }
-  function boot() {
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
-    catch (e) { say(still); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.setClearColor(0x000000, 0);
-    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(28, 1, .01, 100);
-    const group = new THREE.Group(); scene.add(group);
-    const mat = new THREE.ShaderMaterial({
-      uniforms: { uTime: { value: 0 } },
-      vertexShader: `
-        varying vec3 vN; varying vec3 vV; varying vec3 vP;
-        void main(){
-          vec4 wp = modelMatrix * vec4(position,1.0);
-          vN = normalize(mat3(modelMatrix) * normal);
-          vV = normalize(cameraPosition - wp.xyz);
-          vP = position;
-          gl_Position = projectionMatrix * viewMatrix * wp;
-        }`,
-      fragmentShader: `
-        uniform float uTime;
-        varying vec3 vN; varying vec3 vV; varying vec3 vP;
-        float hash(vec3 p){ p = fract(p*0.3183099 + 0.1); p *= 17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
-        float noise(vec3 x){ vec3 i = floor(x), f = fract(x); f = f*f*(3.0-2.0*f);
-          return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
-                     mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z); }
-        void main(){
-          vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
-          vec3 V = normalize(vV), R = reflect(-V, N);
-          float ndv = clamp(dot(N,V),0.0,1.0), fres = .04 + .96*pow(1.0-ndv,5.0);
-          vec3 K = normalize(vec3(.45,.8,.4)), F = normalize(vec3(-.8,.2,-.55));
-          float dif = max(dot(N,K),0.0)*.2 + max(dot(N,F),0.0)*.05;
-          float env = smoothstep(.72,.96,dot(R,K))*1.15 + smoothstep(.84,.99,dot(R,F))*.45 + smoothstep(-.1,1.0,R.y)*.06;
-          float hot = pow(max(dot(R,K),0.0),180.0);
-          float n = noise(vP*3.2 + vec3(0.0,uTime*.03,0.0))*.6 + noise(vP*8.0)*.4;
-          float thick = .35 + .55*n + .6*(1.0-ndv);
-          vec3 film = .5 + .5*cos(6.28318*(thick*vec3(1.0,1.17,1.34) + vec3(0.0,.12,.24)));
-          vec3 base = vec3(.8,.78,.76)*(.025 + dif);
-          float rim = pow(1.0-ndv,3.0)*smoothstep(.0,.7,dot(N,normalize(vec3(-.2,.35,-1.0))));
-          vec3 col = base + env*mix(vec3(1.0),film,.7)*(.3 + .7*fres) + hot*1.5*mix(vec3(1.0),film,.3) + fres*film*.14 + rim*film*.35;
-          gl_FragColor = vec4(col/(1.0 + col*.35), 1.0);
-        }`
-    });
-    let rotY = 0, rotX = .22, velY = 0, dragging = false, lastX = 0, lastY = 0, idleT = 0;
-    let running = false, raf = 0, loaded = false, t0 = performance.now(), last = t0;
-    function size() {
-      const w = wrap.clientWidth, h = wrap.clientHeight; if (!w || !h) return;
-      renderer.setSize(w, h, false); camera.aspect = w / h;
-      const halfW = 1.08, halfH = .8, tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      camera.position.set(0, .05, Math.max(halfH / tanV, halfW / (tanV * camera.aspect)) + .6);
-      camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
-    }
-    function frame(now) {
-      if (!running) return;
-      const dt = Math.min(64, now - last); last = now;
-      if (!dragging) {
-        velY *= .94; rotY += velY;
-        idleT += dt; if (!reduce) rotY += dt * .00012 * Math.min(1, idleT / 900);   // a slow, continuous pan
-      }
-      group.rotation.set(rotX, rotY, 0);
-      mat.uniforms.uTime.value = reduce ? 0 : (now - t0) / 1000;
-      renderer.render(scene, camera);
-      raf = requestAnimationFrame(frame);
-    }
-    start = () => { if (running || !loaded) return; size(); running = true; last = performance.now(); raf = requestAnimationFrame(frame); };
-    stop = () => { running = false; cancelAnimationFrame(raf); };
-    say('Loading the model…');
-    fetch('../portfolio/media/shen.txt').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(txt => {
-      const raw = atob(txt.trim()), u8 = new Uint8Array(raw.length);
-      for (let i = 0; i < raw.length; i++) u8[i] = raw.charCodeAt(i);
-      const buf = u8.buffer, dv = new DataView(buf), nv = dv.getUint32(0, true), ni = dv.getUint32(4, true);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, 8, nv * 3), 3));
-      geo.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, 8 + nv * 12, ni), 1));
-      geo.computeVertexNormals();
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.rotation.y = Math.PI / 2;            // the body's long axis runs across the screen
-      group.add(mesh);
-      loaded = true; wrap.classList.add('is-live'); say(''); size();
-      if (near) start();
-    }).catch(() => say('The model could not load. A still is shown instead.'));
-    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; velY = 0; idleT = 0; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
-      velY = dx * .006; rotY += velY; rotX = Math.max(-.9, Math.min(.9, rotX + dy * .004)); idleT = 0;
-    });
-    const end = () => { dragging = false; idleT = 0; };
-    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-    canvas.addEventListener('dblclick', () => { rotY = 0; rotX = .22; velY = 0; });
-    if ('ResizeObserver' in window) new ResizeObserver(size).observe(wrap); else addEventListener('resize', size);
-  }
-  new IntersectionObserver(es => es.forEach(e => {
-    near = e.isIntersecting;
-    if (near && !requested) { requested = true; three().then(boot, () => say(still)); }
-    near ? start() : stop();
-  }), { rootMargin: '60% 0px' }).observe(wrap);
-})();
-</script>
 </body>
 </html>

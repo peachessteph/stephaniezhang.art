@@ -53,7 +53,6 @@ ul{list-style:none}
 .nav a,.caption{color:rgba(231,225,213,.92);text-shadow:0 0 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
 .name{text-shadow:0 0 14px rgba(0,0,0,.8)}
 
-.room{cursor:none}
 .room video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .room video.on{opacity:1}
 .haze{position:absolute;left:0;top:0;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;pointer-events:none;z-index:1;
@@ -108,19 +107,44 @@ function settle() {                    // bring the visible video in line with w
     return;
   }
   var from = dir === 'fwd' ? fwd : rev, to = dir === 'fwd' ? rev : fwd;
+  if (to.readyState < 1) { prime(to); return; }   // not loaded yet: its loadeddata calls settle again
   var t = Math.max(0, Math.min(D(), D() - from.currentTime));
   from.pause(); busy = true;
-  to.addEventListener('seeked', function once() {
-    to.removeEventListener('seeked', once);
+  var done = false, guard = 0;
+  function swap() {
+    if (done) return; done = true; clearTimeout(guard);
+    to.removeEventListener('seeked', swap);
     dir = want; show(to, from); busy = false;
     if (to.currentTime < D() - .06) play(to, dir === 'fwd' ? RF : RD);
     settle();
-  });
+  }
+  to.addEventListener('seeked', swap);
+  guard = setTimeout(swap, 1500);      // a seek that never reports back must not stall the breath
   to.currentTime = t;
 }
 function breathe(on) { want = (on || (hold && performance.now() < hold)) ? 'fwd' : 'rev'; settle(); }
-[fwd, rev].forEach(function (v) { v.addEventListener('ended', function () { v.pause(); }); });
-if (reduce) return;
+[fwd, rev].forEach(function (v) {
+  v.addEventListener('ended', function () { v.pause(); });
+  v.addEventListener('loadeddata', function () { if (arrived) settle(); });
+});
+var arrived = false;
+// iOS fetches no video data until play() is called, so start each loading by playing it muted
+// for a moment; it is paused again unless it is the one the breath wants playing
+function prime(v) {
+  if (v.readyState >= 2 || v._primed) return; v._primed = true;
+  var p = v.play();
+  if (p && p.then) p.then(function () { if (v !== (dir === 'fwd' ? fwd : rev) || want !== dir) v.pause(); }, function () {});
+}
+function primeAll() { prime(rev); }
+// iOS in Low Power Mode will not start even muted video by itself; the first touch anywhere unlocks both
+function unlock() {
+  [fwd, rev].forEach(function (v) {
+    if (!v.paused) return;
+    var p = v.play();
+    if (p && p.then) p.then(function () { if (v !== (dir === 'fwd' ? fwd : rev) || want !== dir) v.pause(); }, function () {});
+  });
+}
+['touchend', 'pointerdown'].forEach(function (n) { document.addEventListener(n, unlock, { passive: true, once: true }); });
 function at(e) { var r = room.getBoundingClientRect(); haze.style.transform = 'translate(' + (e.clientX - r.left) + 'px,' + (e.clientY - r.top) + 'px)'; }
 room.addEventListener('pointermove', function (e) {
   if (e.target.closest('.top,.caption')) { ptr = false; haze.classList.remove('on'); breathe(false); return; }
@@ -130,10 +154,22 @@ room.addEventListener('pointermove', function (e) {
 room.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && !e.target.closest('.top,.caption')) { at(e); ptr = true; haze.classList.add('on'); breathe(true); } });
 room.addEventListener('pointerleave', function () { ptr = false; haze.classList.remove('on'); breathe(false); });
 ['pointerup', 'pointercancel'].forEach(function (n) { room.addEventListener(n, function (e) { if (e.pointerType === 'touch') { ptr = false; haze.classList.remove('on'); breathe(false); } }); });
-function arrive() {                    // one breath on arrival
-  setTimeout(function () { hold = performance.now() + 4200; breathe(true); setTimeout(function () { hold = 0; breathe(ptr); }, 4300); }, 900);
+function breath() { hold = performance.now() + 4200; breathe(true); setTimeout(function () { hold = 0; breathe(ptr); }, 4300); }
+// on a phone there is no pointer to hover with, so the room breathes on its own while it is on screen
+var touch = matchMedia('(hover: none)').matches, seen = true;
+if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(room);
+function cycle() { if (seen && !document.hidden && !ptr) breath(); setTimeout(cycle, reduce ? 24000 : 17000); }
+function arrive() {                    // one breath on arrival, then the idle breathing on touch screens
+  if (arrived) return; arrived = true; primeAll();
+  setTimeout(function () { breath(); if (touch) setTimeout(cycle, 17000); }, 900);
 }
-if (fwd.readyState >= 3) arrive(); else fwd.addEventListener('canplay', function once() { fwd.removeEventListener('canplay', once); arrive(); });
+if (fwd.readyState >= 3) arrive();
+else {
+  fwd.addEventListener('canplay', arrive);
+  fwd.addEventListener('loadeddata', arrive);
+  prime(fwd);                          // iOS: nothing loads, so no canplay, until playback is asked for
+  setTimeout(arrive, 2500);
+}
 })();
 
 </script>
