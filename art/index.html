@@ -201,33 +201,6 @@ main{margin-left:var(--side);min-height:100vh}
 @keyframes drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.085) translate(var(--dx,-1.2%),var(--dy,-.8%))}}
 .plate--wide{max-width:66rem}
 .plate--hero-video.plate--wide{max-width:66rem}
-
-/* ——— chapters: how each work is made ——— */
-.chapter{display:flex;flex-direction:column;max-width:66rem}
-.chapter-head{margin:0;font-weight:400;font-size:clamp(1.55rem,2.5vw,2rem);line-height:1.08;letter-spacing:-.012em}
-.chapter-text{margin-top:.85rem;max-width:var(--measure);line-height:1.55}
-.chapter>.chapter-text:first-child{margin-top:0}
-.chapter-text p{margin:0;hyphens:auto}
-.chapter-text p+p{text-indent:1.3em}
-.plate--chapter{margin-top:1.75rem}
-.chapter>.plate+.chapter-text{margin-top:2.25rem}
-.chapter .cite,.page-note{margin:1.1rem 0 0;max-width:40rem;font-size:.9375rem;line-height:1.45;color:var(--quiet)}
-.chapter .cite a,.page-note a{color:var(--pearl)}
-.chapter-more{margin:0;color:var(--quiet);font-size:1.0625rem}
-.chapter-more a{color:var(--pearl)}
-.row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;margin-top:1.75rem;max-width:66rem}
-.row::after{content:"";flex-grow:1000000}
-.row.is-set::after{display:none}
-.row>.plate{min-width:0;flex-grow:calc(var(--ar) * 100);flex-basis:calc(var(--ar) * var(--h) * var(--s,1))}
-.row .plate img,.row .plate video{display:block;width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;-webkit-mask-image:none;mask-image:none}
-.row .plate--video video{cursor:pointer}
-.row .plate figcaption{margin-top:.5rem;font-size:.8125rem;line-height:1.42}
-.row b{font-weight:500;margin-right:.45rem}
-.row:not(.captioned) figcaption:not(.cap){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.plate--fig img{animation:none!important;transform:none!important}
-.plates--page{margin-top:3rem}
-.page h2+.row{margin-top:1rem}
-@media (max-width:640px){.row{--s:.55}.row.captioned{--s:1}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
@@ -316,34 +289,53 @@ main{margin-left:var(--side);min-height:100vh}
       <video poster="../portfolio/media/ev-physarum-network-poster.jpg" width="1440" height="962" muted loop playsinline preload="none" aria-label="Physarum polycephalum reorganizing its network of veins under the microscope."><source src="../portfolio/media/ev-physarum-network.mp4" type="video/mp4"></video>
       <figcaption><i>Physarum polycephalum</i> reorganizing its veins under the microscope, at six times speed. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
     </figure>
-  <section class="chapter" aria-label="Prints and installation">
-    <div class="chapter-text"><p>A printed magenta network in visible light, turning in the lab and shown on a plinth, followed by fluorescent networks printed into gel cubes under UV light, the installation at Gray Area Festival, San Francisco, 2025, and Printessa, a bioprinter printing live at the festival (photos: Barak Shrama).</p></div>
-    <div class="row" style="--h:15rem">
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/ev-network-turn-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A block holding a magenta network is turned in visible light, showing its depth."><source src="../portfolio/media/ev-network-turn.mp4" type="video/mp4"></video></figure>
-      <figure class="plate" style="--ar:1.5"><button class="plate-open" type="button"><img src="../images/ev-grayarea-pedestal.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="A small clear cube holding a pink vessel network on a white plinth, lit against a dark room."></button><figcaption>Installation view, Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption></figure>
-      <figure class="plate" style="--ar:1.1058"><button class="plate-open" type="button"><img src="../portfolio/media/ev-magenta-lab-a.jpg" width="920" height="832" loading="lazy" decoding="async" alt="Close up in the lab, a dense magenta network of fine printed vessels inside a clear box under plastic film."></button></figure>
-      <figure class="plate" style="--ar:0.9935"><button class="plate-open" type="button"><img src="../portfolio/media/ev-magenta-lab-b.jpg" width="920" height="926" loading="lazy" decoding="async" alt="The magenta network from another side, a rounded web of thick and fine vessels."></button></figure>
-      <figure class="plate" style="--ar:1"><button class="plate-open" type="button"><img src="../images/omsy-09.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="A clear cube glowing green under ultraviolet light, a dense network inside."></button></figure>
-      <figure class="plate" style="--ar:1"><button class="plate-open" type="button"><img src="../images/ev-cube-pink.jpg" width="1365" height="1365" loading="lazy" decoding="async" alt="A cube glowing violet and pink seen from above, with a tangled spherical network inside."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/ev-printing-green.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="Under UV light a syringe of glowing green ink prints a network along the floor of a gel-filled tank."></button></figure>
-      <figure class="plate" style="--ar:1.5004"><button class="plate-open" type="button"><img src="../portfolio/media/ev-grayarea-wide.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="A dark gallery, visitors around white plinths holding small cubes before a large projection."></button><figcaption>Installation view, Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption></figure>
-      <figure class="plate" style="--ar:1.5004"><button class="plate-open" type="button"><img src="../images/ev-printessa.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="A compact black A-frame bioprinter on a white plinth printing into a small cube, with orange light blurred behind it."></button><figcaption>Printessa, live bioprinting at Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption></figure>
-    </div>
-  </section>
+    <figure class="plate plate--video plate--mid bleed">
+      <video poster="../video/ev-printing-poster.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="Time-lapse, front and side views: a nozzle prints a red vascular network into a clear support bath, layer by layer, until it forms a closed ellipsoid."><source src="../video/ev-printing.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/ev-printing.webm" type='video/webm; codecs="vp9"'></video>
+      <figcaption>Embedded 3D printing of a vascular network into its support bath, front and side views, at 900× speed. From Sexton et al., <i>Science</i>, 2025, movie S3. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
     <figure class="plate bleed">
       <button class="plate-open" type="button"><img src="../images/ev-grayarea-installation.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="A dark gallery crowded with visitors; three white plinths with small cubes and a bioprinter stand before a large projection of a golden network."></button>
       <figcaption>Installation view, Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption>
     </figure>
-  <section class="chapter" aria-labelledby="c-ev-virtual">
-    <h2 class="chapter-head" id="c-ev-virtual">Virtual vessels</h2>
-    <div class="chapter-text"><p>The vessel networks are first designed in software, where svVascularize (Sexton et al.) grows branching vascular trees to fill a shape and simulates blood flow through them, shaded here by pressure. It runs about 230 times faster than earlier methods and can design whole organs with a million vessels. Each design is then printed into a support bath, shown here in front and side views at 900× speed, where the printed structures self-assemble into vascular networks.</p></div>
-    <div class="row" style="--h:15rem">
-      <figure class="plate plate--video" style="--ar:1.7778"><video poster="../video/ev-sexton-flow-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Four renderings of branching vascular trees shaded by pressure, beside a graph of pulsing inflow over six seconds."><source src="../video/ev-sexton-flow.mp4" type="video/mp4"><source src="../video/ev-sexton-flow.webm" type='video/webm; codecs="vp9"'></video></figure>
-      <figure class="plate plate--video" style="--ar:1.7778"><video poster="../video/ev-printing-poster.jpg" width="640" height="360" muted loop playsinline preload="none" aria-label="Time-lapse, front and side views: a nozzle prints a red vascular network into a clear support bath, layer by layer, until it forms a closed ellipsoid."><source src="../video/ev-printing.mp4" type="video/mp4"><source src="../video/ev-printing.webm" type='video/webm; codecs="vp9"'></video></figure>
-      <figure class="plate plate--doc plate--fig" style="--ar:1.6842"><button class="plate-open" type="button"><img src="../images/ev-sexton-fresh.jpg" width="960" height="570" loading="lazy" decoding="async" alt="A grid of images of red vascular networks that self-assembled from printed ellipsoid, ring, and box shapes."></button><figcaption>Embedded 3D printing (FRESH): printed structures self-assemble into vascular networks. From Sexton, Rütsche et al., <i>Science</i> 388, 1198-1204 (2025).</figcaption></figure>
+    <div class="plate-pair">
+      <figure class="plate plate--video">
+      <video poster="../portfolio/media/ev-network-turn-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A block holding a magenta network is turned in visible light, showing its depth."><source src="../portfolio/media/ev-network-turn.mp4" type="video/mp4"></video>
+      <figcaption>A printed magenta network, turning in visible light. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+      <figure class="plate bleed">
+        <button class="plate-open" type="button"><img src="../images/omsy-08.jpg" width="1600" height="2000" loading="lazy" decoding="async" alt="A clear cube glowing magenta under ultraviolet light, a pale two-lobed network inside."></button>
+        <figcaption>Emergent Vessels, 2025–. A bioprinted living network in its support bath, under ultraviolet light.</figcaption>
+      </figure>
     </div>
-    <p class="cite">All three from Sexton, Rütsche et al., <i>Science</i> 388, 1198-1204 (2025).</p>
-  </section>
+    <div class="plate-pair">
+      <figure class="plate bleed">
+        <button class="plate-open" type="button"><img src="../images/omsy-09.jpg" width="2000" height="2000" loading="lazy" decoding="async" alt="A clear cube glowing green under ultraviolet light, a dense network inside."></button>
+        <figcaption>Under ultraviolet light.</figcaption>
+      </figure>
+      <figure class="plate bleed">
+        <button class="plate-open" type="button"><img src="../images/ev-cube-pink.jpg" width="1365" height="1365" loading="lazy" decoding="async" alt="A cube glowing violet and pink seen from above, with a tangled spherical network inside."></button>
+      </figure>
+    </div>
+    <div class="plate-pair">
+      <figure class="plate plate--doc">
+        <button class="plate-open" type="button"><img src="../images/ev-sexton-fresh.jpg" width="960" height="570" loading="lazy" decoding="async" alt="A grid of images of red vascular networks that self-assembled from printed ellipsoid, ring, and box shapes."></button>
+        <figcaption>Embedded 3D printing (FRESH): printed structures self-assemble into vascular networks. From Sexton et al., <i>Science</i>, 2025.</figcaption>
+      </figure>
+      <figure class="plate plate--video">
+        <video poster="../video/ev-sexton-flow-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Four renderings of branching vascular trees shaded by pressure, beside a graph of pulsing inflow over six seconds."><source src="../video/ev-sexton-flow.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/ev-sexton-flow.webm" type='video/webm; codecs="vp9"'></video>
+        <figcaption>Pulsatile flow simulated through generated vascular trees, shaded by normalized pressure. From Sexton et al., <i>Science</i>, 2025. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      </figure>
+    </div>
+    <div class="plate-pair">
+      <figure class="plate bleed">
+        <button class="plate-open" type="button"><img src="../images/ev-grayarea-pedestal.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="A small clear cube holding a pink vessel network on a white plinth, lit against a dark room."></button>
+        <figcaption>Installation view, Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption>
+      </figure>
+      <figure class="plate">
+        <button class="plate-open" type="button"><img src="../images/ev-printessa.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="A compact black A-frame bioprinter on a white plinth printing into a small cube, with orange light blurred behind it."></button>
+        <figcaption>Printessa, live bioprinting at Gray Area Festival, San Francisco, 2025. Photo: Barak Shrama.</figcaption>
+      </figure>
+    </div>
   </div>
 
   <nav class="pager" aria-label="Works">
@@ -376,55 +368,56 @@ main{margin-left:var(--side);min-height:100vh}
   </div>
 
   <div class="plates">
-  <section class="chapter" aria-labelledby="c-sc-sculpture">
-    <h2 class="chapter-head" id="c-sc-sculpture">The sculpture</h2>
-    <figure class="plate plate--video plate--chapter">
-      <video poster="../video/sc-installation-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Video of Synthetic Cesia: iridescent photonic films on a flowering redbud branch at 120710 Gallery, the camera moving slowly along the branch."><source src="../video/sc-installation.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/sc-installation.webm" type='video/webm; codecs="vp9"'></video>
-      <figcaption>Synthetic Cesia, 120710 Gallery, March 2026. Photonic films on a flowering redbud branch, shifting color with the humidity. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
-    </figure>
-    <figure class="plate plate--audio plate--chapter">
+    <figure class="plate plate--audio">
       <figcaption><i>foyer</i>, by kk.Shucko, the score for Synthetic Cesia, 7 min 20 s.</figcaption>
       <audio controls preload="none" src="../audio/foyer-kkshucko.mp3">Your browser can&rsquo;t play this audio.</audio>
     </figure>
-    <div class="chapter-text"><p><i>Cuttlefish-inspired photonic skin iv</i> and <i>iii</i>, and the first sculptural instantiation at 120710 Gallery, March 2026 (gallery photos: Sebastien Zany).</p></div>
-    <div class="row" style="--h:20rem">
-      <figure class="plate" style="--ar:1.3333"><button class="plate-open" type="button"><img src="../portfolio/media/sc-skin-iv.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="A triangular film shimmering gold, pink and green on a flowering redbud branch."></button><figcaption><i>Cuttlefish-inspired photonic skin iv</i>. Photo: Sebastien Zany.</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/sc-skin-iii.jpg" width="1500" height="2000" loading="lazy" decoding="async" alt="Square films mottled gold, violet and blue, set among pale green stones in a glass dish."></button><figcaption><i>Cuttlefish-inspired photonic skin iii</i>.</figcaption></figure>
-      <figure class="plate" style="--ar:0.6926"><button class="plate-open" type="button"><img src="../images/omsy-03.jpg" width="960" height="1386" loading="lazy" decoding="async" alt="Synthetic Cesia in the gallery: a flowering branch in a bronze bowl on a white plinth, with an amber bottle beside it."></button><figcaption>Synthetic Cesia, first sculptural instantiation, 120710 Gallery, March 2026. Photonic films on gold foil, natural branch, humidity mister. Photo: Sebastien Zany.</figcaption></figure>
-      <figure class="plate" style="--ar:0.6662"><button class="plate-open" type="button"><img src="../images/omsy-05.jpg" width="966" height="1450" loading="lazy" decoding="async" alt="A visitor beside Synthetic Cesia on its plinth, in front of a large projection of blue, cloudlike forms."></button><figcaption>Synthetic Cesia at 120710 Gallery, March 2026. Photo: Sebastien Zany.</figcaption></figure>
-      <figure class="plate" style="--ar:1.514"><button class="plate-open" type="button"><img src="../images/omsy-04.jpg" width="2000" height="1321" loading="lazy" decoding="async" alt="A visitor stands behind the bronze bowl and branch of Synthetic Cesia, other visitors around a projection behind."></button><figcaption>At the opening. Photo: Sebastien Zany.</figcaption></figure>
+    <figure class="plate plate--video">
+      <video poster="../video/sc-installation-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Video of Synthetic Cesia: iridescent photonic films on a flowering redbud branch at 120710 Gallery, the camera moving slowly along the branch."><source src="../video/sc-installation.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/sc-installation.webm" type='video/webm; codecs="vp9"'></video>
+      <figcaption>Synthetic Cesia, 120710 Gallery, March 2026. Photonic films on a flowering redbud branch, shifting color with the humidity. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+    <div class="plate-pair">
+      <figure class="plate plate--video">
+        <video poster="../video/sc-skin-camouflage-poster.jpg" width="1280" height="960" muted loop playsinline preload="none" aria-label="Under magnification, a photonic film mottled with blue and green spots inside a yellow border shifts to a uniform orange-red as it swells."><source src="../video/sc-skin-camouflage.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/sc-skin-camouflage.webm" type='video/webm; codecs="vp9"'></video>
+        <figcaption>Cuttlefish-inspired photonic skin camouflaging, then shifting color as it swells. From Doshi et al., <i>Nature</i>, 2026. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      </figure>
+      <figure class="plate plate--video">
+        <video poster="../video/sc-skin-ground-poster.jpg" width="742" height="950" muted loop playsinline preload="none" aria-label="A small square of photonic film beside a ruler, lying on a printed ground of colored dots, changes color to echo the dots around it."><source src="../video/sc-skin-ground.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/sc-skin-ground.webm" type='video/webm; codecs="vp9"'></video>
+        <figcaption>Photonic skin camouflaging against a patterned ground. Video: Siddharth Doshi. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      </figure>
     </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-sc-how">
-    <h2 class="chapter-head" id="c-sc-how">How the skins work</h2>
-    <div class="chapter-text"><p>Two figures from the paper, showing what happens inside the films as they swell, alongside the samples.</p></div>
-    <div class="row captioned" style="--h:18rem">
-      <figure class="plate plate--video" style="--ar:1.3333"><video poster="../video/sc-skin-camouflage-poster.jpg" width="1280" height="960" muted loop playsinline preload="none" aria-label="Under magnification, a photonic film mottled with blue and green spots inside a yellow border shifts to a uniform orange-red as it swells."><source src="../video/sc-skin-camouflage.mp4" type="video/mp4"><source src="../video/sc-skin-camouflage.webm" type='video/webm; codecs="vp9"'></video><figcaption>A skin’s spots merge into one color as it swells. Video: Siddharth Doshi.</figcaption></figure>
-      <figure class="plate plate--fig" style="--ar:1.1452"><button class="plate-open" type="button"><img src="../portfolio/media/sc-doshi-fig1.jpg" width="1664" height="1453" loading="lazy" decoding="async" alt="Diagrams of a polymer film staying flat in alcohol and swelling into a written shape in water, with micrographs of the same switch as texture under a thin metal layer and as color between gold mirrors."></button><figcaption>An electron beam writes a pattern into the polymer, and the dose sets how much each region can swell. The film stays flat in IPA and swells into the written topography in water (b), which appears as texture under a thin metal layer (c) and as color between two gold mirrors (d). Fig. 1b-d.</figcaption></figure>
-      <figure class="plate plate--fig" style="--ar:1.7186"><button class="plate-open" type="button"><img src="../portfolio/media/sc-doshi-fig4jm.jpg" width="1722" height="1002" loading="lazy" decoding="async" alt="A diagram of a photonic skin in a fluid chamber over four printed backgrounds, and photos of the skin changing to match each one."></button><figcaption>A skin in a small fluidic chamber above a slider of printed backgrounds, imaged from above (j, k), shifts its appearance as the ratio of IPA to water changes, camouflaging against each background in turn (l, m). Fig. 4j-m.</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.7811"><video poster="../video/sc-skin-ground-poster.jpg" width="742" height="950" muted loop playsinline preload="none" aria-label="A small square of photonic film beside a ruler, lying on a printed ground of colored dots, changes color to echo the dots around it."><source src="../video/sc-skin-ground.mp4" type="video/mp4"><source src="../video/sc-skin-ground.webm" type='video/webm; codecs="vp9"'></video><figcaption>A skin camouflaging against a patterned ground. Video: Siddharth Doshi, from Doshi et al. (<i>Nature</i>, 2026).</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/bv-skin-sample-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="An iridescent film in a dish turned in the light, shifting gold to magenta and green."><source src="../portfolio/media/bv-skin-sample.mp4" type="video/mp4"></video><figcaption>A sample turning in the light.</figcaption></figure>
+    <div class="plate-pair">
+      <figure class="plate plate--video">
+      <video poster="../video/sc-micro-fringes-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Microscope footage drifting over a photonic film edged in bands of interference color."><source src="../video/sc-micro-fringes.mp4" type="video/mp4"></video>
+      <figcaption>Interference fringes around blisters in the film. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+      <figure class="plate plate--video">
+      <video poster="../video/sc-micro-island-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Microscope footage of a green island of film ringed in rainbow fringes."><source src="../video/sc-micro-island.mp4" type="video/mp4"></video>
+      <figcaption>An island of film, ringed in rainbow fringes. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
     </div>
-    <p class="cite">Figures 1 and 4 (selected panels) from Doshi et al., “Soft photonic skins with dynamic texture and colour control,” <a href="https://doi.org/10.1038/s41586-025-09948-2" target="_blank" rel="noopener"><i>Nature</i> 649, 345-352 (2026)</a>, used with permission.</p>
-  </section>
     <figure class="plate plate--wide bleed">
       <button class="plate-open" type="button"><img src="../portfolio/media/mg-skin-32.jpg" width="2000" height="1422" loading="lazy" decoding="async" alt="Bands of magenta, peach, cyan and blue run around a yellow-green core crossed by diagonal streaks."></button>
       <figcaption>A cuttlefish-inspired photonic skin under the cleanroom microscope (scale bar: 100 µm).</figcaption>
     </figure>
-  <section class="chapter" aria-labelledby="c-sc-making">
-    <h2 class="chapter-head" id="c-sc-making">Making the skins</h2>
-    <div class="chapter-text"><p>The skins are made in a cleanroom, where a gold mirror is laid down first, the polymer is spin-coated over it (the spin speed sets the film’s thickness, and so its color), and a thin layer of gold goes on top. The gold is deposited in an electron-beam evaporator, a vacuum chamber in which an electron beam heats the metal until it vaporizes and condenses onto the substrates. Each film is then patterned and tested.</p></div>
-    <div class="row captioned" style="--h:21rem">
-      <figure class="plate" style="--ar:1.3333"><button class="plate-open" type="button"><img src="../portfolio/media/sc-cleanroom-wide.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="In a cleanroom suit, in the yellow-lit cleanroom."></button><figcaption>In the cleanroom, under yellow light that won’t expose the photoresist.</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/sc-loading.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A gloved hand loads a sample holder into the vacuum chamber."></button><figcaption>Loading samples into the evaporator’s vacuum chamber.</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/sc-evaporator.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="A steel vacuum deposition system with a round viewport."></button><figcaption>The evaporator, pumped down to high vacuum before the gold is deposited.</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/sc-viewport-a-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Through the viewport, metal glows white-hot as the electron beam heats it."><source src="../portfolio/media/sc-viewport-a.mp4" type="video/mp4"></video><figcaption>Through the viewport, the electron beam heats the metal to be evaporated onto the silk and Mylar substrates on the wafer.</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/sc-viewport-b-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A small orange glow through the chamber window during deposition."><source src="../portfolio/media/sc-viewport-b.mp4" type="video/mp4"></video><figcaption>The same glow through a smaller window on the chamber.</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bv-skin-deposition.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="A brass holder with a strip of films taped across its opening."></button><figcaption>After the run, the films on the sample holder carry 5 nm of titanium and 50 nm of gold.</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/sc-film-round.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="A round substrate with a gold-edged strip of film across it."></button><figcaption>Before the run, silk and Mylar substrates taped to a silicon wafer.</figcaption></figure>
-      <figure class="plate" style="--ar:0.8"><button class="plate-open" type="button"><img src="../portfolio/media/proc-sc-samples.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Labeled paper cards each holding a small dark film sample."></button><figcaption>Test spots of the polymer on silks of different weaves and weights, labeled by fabric, with a drop on glass.</figcaption></figure>
+    <figure class="plate plate--mid">
+      <button class="plate-open" type="button"><img src="../images/omsy-03.jpg" width="960" height="1386" loading="lazy" decoding="async" alt="Synthetic Cesia in the gallery: a flowering branch in a bronze bowl on a white plinth, with an amber bottle beside it."></button>
+      <figcaption>Synthetic Cesia, first sculptural instantiation, 120710 Gallery, March 2026. Photonic films on gold foil, natural branch, humidity mister. Photo: Sebastien Zany.</figcaption>
+    </figure>
+    <figure class="plate plate--mid plate--right">
+      <button class="plate-open" type="button"><img src="../images/sc-branch-detail.jpg" width="1800" height="1350" loading="lazy" decoding="async" alt="Close-up of a dark branch with magenta blossoms and a small triangular film shimmering gold, pink, and green."></button>
+      <figcaption>Detail of a photonic film on the flowering branch. Photo: Sebastien Zany.</figcaption>
+    </figure>
+    <div class="plate-pair">
+      <figure class="plate">
+        <button class="plate-open" type="button"><img src="../images/omsy-05.jpg" width="966" height="1450" loading="lazy" decoding="async" alt="A visitor beside Synthetic Cesia on its plinth, in front of a large projection of blue, cloudlike forms."></button>
+        <figcaption>Synthetic Cesia at 120710 Gallery, March 2026. Photo: Sebastien Zany.</figcaption>
+      </figure>
+      <figure class="plate">
+        <button class="plate-open" type="button"><img src="../images/omsy-04.jpg" width="2000" height="1321" loading="lazy" decoding="async" alt="A visitor stands behind the bronze bowl and branch of Synthetic Cesia, other visitors around a projection behind."></button>
+        <figcaption>At the opening. Photo: Sebastien Zany.</figcaption>
+      </figure>
     </div>
-  </section>
   </div>
 
   <nav class="pager" aria-label="Works">
@@ -444,13 +437,10 @@ main{margin-left:var(--side);min-height:100vh}
       <figcaption>A bioprinted cuttlefish under ultraviolet light, its <i>Physarum</i> vasculature glowing green, 2026. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
     </figure>
   <div class="label">
-    <p><i>What Grows in the Dark Remembers Everything</i></p>
     <p>Browser-based art game, simulation, and bioprinted living sculpture</p>
     <p>With Andrew Thomas Huang</p>
     <p>Technical lead &amp; game design: Sebastien Zany</p>
-    <p>Sound: kk.Shucko. Materials science: Siddharth Doshi</p>
     <p>Made for Rhizome 7×7, New Museum, New York, 2026</p>
-    <p>Bioprinted in the Skylar-Scott Lab, Stanford, with vessels designed in svVascularize (Sexton et al., <i>Science</i>, 2025) and a photonic skin from Doshi et al. (<i>Nature</i>, 2026)</p>
     <p><a href="https://bestiaryofvanishings.com/" target="_blank" rel="noopener">Play the game</a>, <button class="text-button" type="button" data-play-target="bv-gameplay">watch gameplay</button>, or <a href="https://rhizome.org/editorial/2026/jun/12/Andrew-Thomas-Huang-Stephanie-Zhang/" target="_blank" rel="noopener">read about it on Rhizome</a></p>
   </div>
   <div class="statement">
@@ -464,89 +454,40 @@ main{margin-left:var(--side);min-height:100vh}
   <div class="plates">
     <figure class="plate plate--video" id="bv-gameplay">
       <video poster="../video/bv-gameplay-poster.jpg" width="1920" height="1200" muted loop playsinline preload="none" aria-label="Screen recording of the game: the iridescent mollusk deity drifting in darkness, lines of its memoir appearing beside it as glowing nodes are activated."><source src="../video/bv-gameplay.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/bv-gameplay.webm" type='video/webm; codecs="vp9"'></video>
-      <figcaption>A Bestiary of Vanishings, gameplay recording, 2026. <a href="https://bestiaryofvanishings.com/" target="_blank" rel="noopener">Play it</a>. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      <figcaption>A Bestiary of Vanishings, gameplay recording, 2026. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
     </figure>
-  <section class="chapter" aria-labelledby="c-bv-prints">
-    <h2 class="chapter-head" id="c-bv-prints">The prints</h2>
-    <div class="chapter-text"><p>I draw each cuttlefish with a needle directly inside a block of clear carbopol gel, which holds every printed line in place as the body and its vasculature are built up (embedded 3D bioprinting). Under ultraviolet light the body glows blue and the <i>Physarum</i> vasculature glows green or orange, depending on the ink.</p><p>In visible light the newest body ink, semi-transparent and loaded with mica powder, shimmers as the print turns. The white print is made with it. Earlier prints used a pale blue body ink. Prints from 2026.</p></div>
-    <figure class="plate plate--video plate--chapter bleed">
+    <figure class="plate plate--video plate--mid bleed">
+      <video poster="../video/bv-deity-render-poster.jpg" width="960" height="672" muted loop playsinline preload="none" aria-label="A rendered mollusk deity with a pearly, iridescent skin shifting violet and green, drifting and turning against black."><source src="../video/bv-deity-render.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/bv-deity-render.webm" type='video/webm; codecs="vp9"'></video>
+      <figcaption>Simulated iridescent slime mold on the cuttlefish deity&rsquo;s photonic skin. Simulation: Sebastien Zany. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+    <div class="plate-pair">
+      <figure class="plate plate--video bleed">
+        <video poster="../video/bv-physarum-sim-poster.jpg" width="1920" height="1206" muted loop playsinline preload="none" aria-label="A glowing yellow simulated slime mold spreading and retracting in looping tendrils."><source src="../video/bv-physarum-sim.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/bv-physarum-sim.webm" type='video/webm; codecs="vp9"'></video>
+        <figcaption>Simulated slime mold. Simulation: Sebastien Zany. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      </figure>
+      <figure class="plate plate--video">
+        <video poster="../video/bv-photonic-sim-poster.jpg" width="1920" height="1206" muted loop playsinline preload="none" aria-label="A simulator interface: a disc of mottled iridescent color shifts as a thickness slider moves, above plotted color curves."><source src="../video/bv-photonic-sim.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/bv-photonic-sim.webm" type='video/webm; codecs="vp9"'></video>
+        <figcaption>Simulated cuttlefish-inspired photonic skin. Simulation: Sebastien Zany. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      </figure>
+    </div>
+    <figure class="plate plate--video plate--portrait plate--right">
+      <video poster="../video/bv-cuttlefish-tank-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Handheld video circling the bioprinted cuttlefish in its acrylic tank under ultraviolet light: a pale blue gel body with orange veins, arms curling around it."><source src="../video/bv-cuttlefish-tank.mp4" type='video/mp4; codecs="avc1.640028"'><source src="../video/bv-cuttlefish-tank.webm" type='video/webm; codecs="vp9"'></video>
+      <figcaption>The cuttlefish deity sculpture in its tank under ultraviolet light, 2026. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+    <figure class="plate plate--video bleed">
       <video poster="../portfolio/media/bv-orbit-visible-poster.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="A slow orbit around the pearly, mica-bodied cuttlefish print suspended in clear gel."><source src="../portfolio/media/bv-orbit-visible.mp4" type="video/mp4"></video>
-      <figcaption>The white print, in visible light. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+      <figcaption>In visible light the newest body ink, semi-transparent and loaded with mica powder, shimmers as the print turns. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
     </figure>
-    <div class="row" style="--h:15rem">
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../video/bv-cuttlefish-tank-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Circling a bioprinted cuttlefish under ultraviolet light: a blue gel body threaded with glowing orange veins."><source src="../video/bv-cuttlefish-tank.mp4" type="video/mp4"><source src="../video/bv-cuttlefish-tank.webm" type='video/webm; codecs="vp9"'></video></figure>
-      <figure class="plate" style="--ar:1.1419"><button class="plate-open" type="button"><img src="../portfolio/media/bv-side-uv-b.jpg" width="1320" height="1156" loading="lazy" decoding="async" alt="A print in profile under ultraviolet light, its orange vessel tree running through a pale blue body."></button></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/bv-vis-blue-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A pale blue cuttlefish print in its box, held up and turned in the lab."><source src="../portfolio/media/bv-vis-blue.mp4" type="video/mp4"></video></figure>
-      <figure class="plate" style="--ar:1.5004"><button class="plate-open" type="button"><img src="../images/bv-cuttlefish-front.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="A print seen head-on under ultraviolet light, orange veins in a blue body."></button></figure>
-      <figure class="plate" style="--ar:1.4628"><button class="plate-open" type="button"><img src="../portfolio/media/bv-side-uv.jpg" width="1808" height="1236" loading="lazy" decoding="async" alt="A print in profile, orange veins running through a blue body."></button></figure>
-      <figure class="plate" style="--ar:1.2492"><button class="plate-open" type="button"><img src="../portfolio/media/bv-uv-green-side.jpg" width="2000" height="1601" loading="lazy" decoding="async" alt="A print with bright green veins under ultraviolet light."></button></figure>
-      <figure class="plate" style="--ar:1.5004"><button class="plate-open" type="button"><img src="../portfolio/media/bv-uv-green-front.jpg" width="2000" height="1333" loading="lazy" decoding="async" alt="The green-veined print seen head-on."></button></figure>
-      <figure class="plate" style="--ar:1.4548"><button class="plate-open" type="button"><img src="../portfolio/media/bv-white-tank.jpg" width="1804" height="1240" loading="lazy" decoding="async" alt="The pearly white print with its many fine arms, suspended in gel against black."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bv-blue-2447.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="The blue print in its box, seen through the side."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bv-print-held.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="A boxed print held up in the lab: a pale blue-green body threaded with orange veins."></button></figure>
+    <div class="plate-pair">
+      <figure class="plate plate--video">
+      <video poster="../portfolio/media/bv-vis-blue-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="An earlier print with a pale blue body ink, turning in its support bath."><source src="../portfolio/media/bv-vis-blue.mp4" type="video/mp4"></video>
+      <figcaption>An earlier print, with a pale blue body ink, in its support bath. <button class="text-button" type="button" data-video-toggle>Pause</button></figcaption>
+    </figure>
+      <figure class="plate bleed">
+        <button class="plate-open" type="button"><img src="../images/bv-cuttlefish-front.jpg" width="2048" height="1365" loading="lazy" decoding="async" alt="The cuttlefish print seen head-on, arms curling outward around a glowing orange core."></button>
+        <figcaption>Front view.</figcaption>
+      </figure>
     </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-printers">
-    <h2 class="chapter-head" id="c-bv-printers">Bioprinters</h2>
-    <div class="chapter-text"><p>The bioprinters are built in the lab from aluminium gantries that move a needle in three axes, towers of syringe pumps that push ink through it, and a motion controller that runs each toolpath as G-code. They print custom living bioinks (see Ink development, below). The largest, made for Gray Area, is a gantry over a 65-litre glass tank holding 64 litres of carbopol, mixed in four-litre batches over eight days. During the exhibition it will print a two-foot Shen live. Also shown: frames, pumps, the controller, a linear rail, an earlier custom bioprinter and bioreactor printing a heart (video by Yi Yi Du), and printed hearts in bioreactors.</p></div>
-    <div class="row" style="--h:15rem">
-      <figure class="plate" style="--ar:1.3333"><button class="plate-open" type="button"><img src="../portfolio/media/bv-printer-65l.jpg" width="2000" height="1500" loading="lazy" decoding="async" alt="A black gantry frame spanning a large glass tank in the lab: the bioprinter over its 65-litre tank."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-65l-frame.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="The gantry over the 65-litre glass tank, from one corner."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-sketch.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="A pen sketch of the printer: a tank under a gantry arm."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-frame-pumps.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="A tall printer frame with a bank of syringe pumps and wiring."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-pumps.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Aluminium syringe-pump towers with mounted syringes."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-wiring.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Wiring the printer electronics on the lab floor."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-controller.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="The motion-control board, wired to the stepper motor cables."></button></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bp-rail.jpg" width="1125" height="1500" loading="lazy" decoding="async" alt="A long linear rail for the gantry, with a mounting plate, laid across a lap in the lab."></button></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/bp-printing-gel-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A print head moves over a tank of yellow gel, laying down ink."><source src="../portfolio/media/bp-printing-gel.mp4" type="video/mp4"></video></figure>
-      <figure class="plate plate--video" style="--ar:1.7778"><video poster="../video/ev-bioprinter-poster.jpg" width="1920" height="1080" muted loop playsinline preload="none" aria-label="A bioreactor glowing violet beside syringe pumps while a gantry prints a heart into gel."><source src="../video/ev-bioprinter.mp4" type="video/mp4"><source src="../video/ev-bioprinter.webm" type='video/webm; codecs="vp9"'></video><figcaption class="cap">Video: Yi Yi Du.</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/bp-bioreactors-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Two printed hearts in sealed bioreactor jars fed by tubing, one orange in red culture medium, one pale green in clear liquid."><source src="../portfolio/media/bp-bioreactors.mp4" type="video/mp4"></video></figure>
-    </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-vasc">
-    <h2 class="chapter-head" id="c-bv-vasc">Vascularizing the cuttlefish</h2>
-    <div class="chapter-text"><p>The vessels are designed in software, where svVascularize (Sexton et al.) grows a branching vascular tree inside the cuttlefish mesh and out into its curled tentacles. We then prune the tree down to what the printer can draw while keeping every part of the body close to a vessel, convert it into a collision-free toolpath with X-CAVATE, and print it with two nozzles in a single bath. The lower body goes down first in blue ink, then the orange vessel network, and then the upper body closes over it. The orange-veined print shown above under UV, about 120 mm long, is the result.</p></div>
-    <div class="row captioned" style="--h:22rem">
-      <figure class="plate plate--fig" style="--ar:1.0203"><button class="plate-open" type="button"><img src="../portfolio/media/vasc-design.jpg" width="1356" height="1329" loading="lazy" decoding="async" alt="Four renderings of a red branching vessel tree inside a translucent cuttlefish: principal, oblique, the mantle alone, and a dorsal view."></button><figcaption>A vascular tree grown with svVascularize inside the cuttlefish, with 871 terminal vessels and 1,741 segments reaching into the tentacles: (A) principal view, (B) oblique view, (C) vessel network with the body made translucent, (D) dorsal view of the mantle. From our research poster (Zhang, Solberg &amp; Skylar-Scott, 2026).</figcaption></figure>
-      <figure class="plate plate--fig" style="--ar:2.7057"><button class="plate-open" type="button"><img src="../portfolio/media/vasc-pruning.jpg" width="2400" height="887" loading="lazy" decoding="async" alt="Two heat maps of the cuttlefish shaded from purple to orange by distance to the nearest vessel, beside a bar chart comparing pruning objectives."></button><figcaption>Pruning the tree to a printable number of vessels. The heat maps show the distance from the body’s surface to the nearest vessel. With 500 vessels, 95% of the surface lies within 12.9 mm of a vessel (A), and with 1,000 vessels, within 6.1 mm (B). At a fixed number of vessels, the choice of pruning objective alone shifts that distance from 29.9 mm to 12.9 mm (C). From our research poster (Zhang, Solberg &amp; Skylar-Scott, 2026).</figcaption></figure>
-    </div>
-    <p class="cite">Figures from Zhang, Solberg and Skylar-Scott, “Model-guided vascularization of arbitrary, non-anatomical geometries by dual-nozzle embedded 3D bioprinting,” research poster, Stanford University, 2026. svVascularize is from Sexton, Rütsche et al., <i>Science</i> 388, 1198-1204 (2025).</p>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-ink">
-    <h2 class="chapter-head" id="c-bv-ink">Ink development</h2>
-    <div class="chapter-text"><p>The vasculature is printed in a fluorescent bioink made from <i>Physarum polycephalum</i>, a single-celled slime mold intelligence that builds networks as it forages, while the body is printed in a separate, semi-transparent ink.</p></div>
-    <div class="row captioned" style="--h:19rem">
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/proc-physarum-dish.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Yellow Physarum branching across a petri dish."></button><figcaption><b style="color:#ffbc3a">1</b>Culture <i>Physarum polycephalum</i>, a single-celled slime mold</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/proc-physarum-spread.jpg" width="1050" height="1400" loading="lazy" decoding="async" alt="Yellow slime mold spreading over a round plate."></button><figcaption><b style="color:#ff8a9e">2</b>Grow it out until it forms networks</figcaption></figure>
-      <figure class="plate" style="--ar:1.4694"><button class="plate-open" type="button"><img src="../portfolio/media/proc-wellplate.jpg" width="720" height="490" loading="lazy" decoding="async" alt="A 12-well plate of red, blue, yellow and white inks."></button><figcaption><b style="color:#ff73c8">3</b>Test fluorescent bioink formulations</figcaption></figure>
-      <figure class="plate plate--video" style="--ar:0.5625"><video poster="../portfolio/media/ink-mica-swirl-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="A jar of pearlescent body ink swirled in the hand."><source src="../portfolio/media/ink-mica-swirl.mp4" type="video/mp4"></video><figcaption><b style="color:#e289c9">4</b>Mix the body ink with mica powder</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/ink-test-prints-uv.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Yellow branching test prints glowing in a gel block under UV light."></button><figcaption><b style="color:#8ec7aa">5</b>Print test networks and check them under UV</figcaption></figure>
-      <figure class="plate" style="--ar:0.75"><button class="plate-open" type="button"><img src="../portfolio/media/bv-printing-uv.jpg" width="1350" height="1800" loading="lazy" decoding="async" alt="Under UV light a needle draws a cuttlefish inside a gel-filled box."></button><figcaption><b style="color:#8eeb6f">6</b>Print the cuttlefish into the carbopol bath</figcaption></figure>
-    </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-sims">
-    <h2 class="chapter-head" id="c-bv-sims">Simulations</h2>
-    <div class="chapter-text"><p>The game’s three simulations are by Sebastien Zany, rendering the deity’s iridescent skin from color measured on real photonic films, modeling the thin-film optics of those films, and running a slime mold of about 250,000 agents.</p></div>
-    <div class="row" style="--h:14rem">
-      <figure class="plate plate--video" style="--ar:1.4286"><video poster="../video/bv-deity-render-poster.jpg" width="960" height="672" muted loop playsinline preload="none" aria-label="The deity’s iridescent skin shifting violet and green."><source src="../video/bv-deity-render.mp4" type="video/mp4"><source src="../video/bv-deity-render.webm" type='video/webm; codecs="vp9"'></video></figure>
-      <figure class="plate plate--video" style="--ar:1.592"><video poster="../video/bv-photonic-sim-poster.jpg" width="1920" height="1206" muted loop playsinline preload="none" aria-label="A thin-film simulator: a disc of mottled iridescent color shifting as thickness changes."><source src="../video/bv-photonic-sim.mp4" type="video/mp4"><source src="../video/bv-photonic-sim.webm" type='video/webm; codecs="vp9"'></video></figure>
-      <figure class="plate plate--video" style="--ar:1.592"><video poster="../video/bv-physarum-sim-poster.jpg" width="1920" height="1206" muted loop playsinline preload="none" aria-label="A glowing yellow simulated slime mold spreading and retracting."><source src="../video/bv-physarum-sim.mp4" type="video/mp4"><source src="../video/bv-physarum-sim.webm" type='video/webm; codecs="vp9"'></video></figure>
-    </div>
-  </section>
-  <section class="chapter" aria-labelledby="c-bv-model">
-    <h2 class="chapter-head" id="c-bv-model">Making the model</h2>
-    <div class="chapter-text"><p>Drawings and references of Chinese glazed ceramics were fed into Gemini to generate ornate cuttlefish sculptures, and the strongest image was turned into a 3D model with Trellis 2, then refined by Andrew in ZBrush and prepared for the game. Alongside them, the Shen rendered in black, and a clear resin test print with its supports still attached.</p></div>
-    <div class="row" style="--h:13rem">
-      <figure class="plate plate--fig" style="--ar:1.7452"><button class="plate-open" type="button"><img src="../portfolio/media/bv-fuser-canvas.jpg" width="2000" height="1146" loading="lazy" decoding="async" alt="A node-based Fuser canvas crowded with generated images of ornate cuttlefish."></button></figure>
-      <figure class="plate plate--fig" style="--ar:1.228"><button class="plate-open" type="button"><img src="../portfolio/media/bv-fuser-nodes.jpg" width="1616" height="1316" loading="lazy" decoding="async" alt="Fuser nodes turning a glazed ceramic reference into an ornate cuttlefish image, then a 3D model."></button></figure>
-      <figure class="plate" style="--ar:2.2963"><button class="plate-open" type="button"><img src="../portfolio/media/bv-zbrush-side.jpg" width="2271" height="989" loading="lazy" decoding="async" alt="The Shen in grey clay render, side view."></button></figure>
-      <figure class="plate" style="--ar:0.5046"><button class="plate-open" type="button"><img src="../portfolio/media/bv-zbrush-top.jpg" width="658" height="1304" loading="lazy" decoding="async" alt="The Shen in grey clay render, from above."></button></figure>
-      <figure class="plate plate--fig" style="--ar:1.6"><button class="plate-open" type="button"><img src="../portfolio/media/bv-mesh-uv.jpg" width="2000" height="1250" loading="lazy" decoding="async" alt="The Shen’s mesh in blue wireframe beside its UV islands."></button></figure>
-      <figure class="plate" style="--ar:1.5349"><button class="plate-open" type="button"><img src="../portfolio/media/bv-slime-skin.jpg" width="1406" height="916" loading="lazy" decoding="async" alt="A golden simulated slime mold network covering the Shen’s body."></button></figure>
-      <figure class="plate" style="--ar:0.5358"><button class="plate-open" type="button"><img src="../portfolio/media/bv-shen-black.jpg" width="584" height="1090" loading="lazy" decoding="async" alt="A tall glossy black Shen, coiling forms crowning a cuttlefish body."></button></figure>
-      <figure class="plate" style="--ar:0.46"><button class="plate-open" type="button"><img src="../portfolio/media/bv-shen-resin-wip.jpg" width="828" height="1800" loading="lazy" decoding="async" alt="A clear resin test print of the Shen, its print supports still attached."></button></figure>
-    </div>
-  </section>
   </div>
 
   <nav class="pager" aria-label="Works">
@@ -724,12 +665,10 @@ main{margin-left:var(--side);min-height:100vh}
   </ul>
 
   <h2>Related research</h2>
-  <p class="page-note">The works are made inside research labs at Stanford and build on two papers, Sexton et al. (<i>Science</i>, 2025) and Doshi et al. (<i>Nature</i>, 2026). The vascular design of the bioprinted cuttlefish is documented in our research poster.</p>
-  <div class="cv">
-    <div class="cv-row"><p class="when">2025</p><div><p>Z. A. Sexton, D. Rütsche, J. E. Herrmann, et al., “Rapid model-guided design of organ-scale synthetic vasculature for biomanufacturing,” <a href="https://www.science.org/doi/10.1126/science.adj6152" target="_blank" rel="noopener"><i>Science</i> 388, 1198-1204 (2025)</a>.</p><p class="meta">Skylar-Scott and Marsden Labs, Stanford. Introduces svVascularize, used to design the vessels in Emergent Vessels and the bioprinted cuttlefish.</p></div></div>
-    <div class="cv-row"><p class="when">2026</p><div><p>S. Doshi, et al., “Soft photonic skins with dynamic texture and colour control,” <a href="https://doi.org/10.1038/s41586-025-09948-2" target="_blank" rel="noopener"><i>Nature</i> 649, 345-352 (2026)</a>.</p><p class="meta">Melosh and Brongersma Labs, Stanford. The basis of the skins in Synthetic Cesia and of the color of the Shen’s skin in the game.</p></div></div>
-    <div class="cv-row"><p class="when">2026</p><div><p>S. Zhang, F. S. Solberg and M. A. Skylar-Scott, “Model-guided vascularization of arbitrary, non-anatomical geometries by dual-nozzle embedded 3D bioprinting,” research poster, Stanford University, 2026.</p><p class="meta">Departments of Bioengineering and Mechanical Engineering. Carries the cuttlefish mesh through svVascularize and X-CAVATE to a dual-nozzle print.</p></div></div>
-  </div>
+  <ul class="plain-list">
+    <li>Sexton et al., on self-assembling bioprinted vascular networks. <a href="https://www.science.org/doi/10.1126/science.adj6152" target="_blank" rel="noopener"><i>Science</i>, 2025</a></li>
+    <li>Doshi et al., on cuttlefish-inspired soft photonic skins. <a href="https://doi.org/10.1038/s41586-025-09948-2" target="_blank" rel="noopener"><i>Nature</i>, January 2026</a></li>
+  </ul>
 
   <h2>Publications</h2>
   <div class="cv">
@@ -1439,7 +1378,7 @@ document.querySelectorAll('.plate--video').forEach(fig => {
   let wanted = true, seen = false;
   const label = () => { if (b) b.textContent = wanted ? 'Pause' : 'Play'; };
   fig.playNow = () => { wanted = true; v.play().catch(() => {}); label(); };
-  // plates in a set have no Pause button; the video itself toggles
+  // without a Pause button, the video itself toggles
   (b || v).addEventListener('click', () => { wanted = !wanted; wanted ? v.play().catch(() => {}) : v.pause(); label(); });
   new IntersectionObserver(es => es.forEach(e => {
     seen = e.isIntersecting;
@@ -1522,57 +1461,5 @@ lb.addEventListener('close', () => { lbImg.removeAttribute('src'); lbReturn && l
   sync();
 })();
 </script>
-
-<script>
-/* sets of plates are laid out in justified rows, balanced so no row is left with a straggler */
-(() => {
-  const grids = [...document.querySelectorAll('.row')];
-  function layout() {
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    grids.forEach(j => {
-      const cs = getComputedStyle(j), W = Math.floor(j.getBoundingClientRect().width) - 1; if (W < 2) return;
-      const gap = parseFloat(cs.columnGap) || 0, s = parseFloat(cs.getPropertyValue('--s')) || 1;
-      const H = parseFloat(j.style.getPropertyValue('--h')) * rem * s, cap = Math.min(H * 1.8, innerHeight * .82);
-      const items = [...j.children].filter(c => c.classList.contains('plate'));
-      if (!items.length) return;
-      const ar = items.map(p => (p._ar = parseFloat(p.style.getPropertyValue('--ar')) || 1));
-      const n = ar.length, pre = [0]; ar.forEach(a => pre.push(pre[pre.length - 1] + a));
-      const hOf = (i, k) => (W - gap * (k - i - 1)) / (pre[k] - pre[i]);
-      const cost = (i, k) => { const h = hOf(i, k), d = Math.log(h / H); return d * d + (h > cap ? 4 : 0); };
-      let best = null;
-      const k0 = Math.max(1, Math.min(n, Math.round(pre[n] * H / W)));
-      for (let k = Math.max(1, k0 - 1); k <= Math.min(n, k0 + 1); k++) {
-        const dp = [], bk = [];
-        for (let r = 0; r <= k; r++) { dp.push(new Array(n + 1).fill(Infinity)); bk.push(new Array(n + 1).fill(0)); }
-        dp[0][0] = 0;
-        for (let r = 1; r <= k; r++) for (let e = r; e <= n; e++) for (let i = r - 1; i < e; i++) {
-          const v = dp[r - 1][i] + cost(i, e); if (v < dp[r][e]) { dp[r][e] = v; bk[r][e] = i; }
-        }
-        const score = dp[k][n] / k;
-        if (!best || score < best.score) {
-          const cuts = []; let e = n; for (let r = k; r > 0; r--) { const i = bk[r][e]; cuts.unshift([i, e]); e = i; }
-          best = { score, cuts };
-        }
-      }
-      best.cuts.forEach(([i, e]) => {
-        const row = items.slice(i, e), avail = W - gap * (row.length - 1);
-        let h = hOf(i, e), fill = true; if (h > cap) { h = cap; fill = false; }
-        let used = 0;
-        row.forEach((p, x) => {
-          const w = fill && x === row.length - 1 ? Math.max(0, avail - used) : p._ar * h;
-          used += w; p.style.flex = '0 0 auto'; p.style.width = w + 'px';
-        });
-      });
-      j.classList.add('is-set');
-    });
-  }
-  layout();
-  let raf = 0; const again = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(layout); };
-  addEventListener('resize', again);
-  addEventListener('hashchange', () => setTimeout(again, 0));
-  addEventListener('load', again);
-})();
-</script>
-
 </body>
 </html>
