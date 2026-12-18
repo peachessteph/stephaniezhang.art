@@ -21,7 +21,7 @@ video/sc-bloom-rev.mp4, the same frames reversed, as it dries. Both are 1920 x 1
 re-encodes of an 11.16 cleanroom capture; the page switches between them at the
 mirrored frame, so they must stay the same length.
 
-The art index and work pages open on footage (video/sc-micro-*, video/ev-network-loop,
+The art index and work pages open on footage (video/sc-micro-*,
 portfolio/media/*). Stills on the art pages drift slowly while on screen.
 
 Preview locally: python3 -m http.server, then open http://localhost:8000
